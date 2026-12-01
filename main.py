@@ -12,7 +12,7 @@ class AcademicTask(ABC):
         pass
 
     @abstractmethod
-    def grade_work(self):
+    def grade_work(self) -> float:
         pass
 
     @abstractmethod
@@ -53,25 +53,24 @@ class CoursePortal:
         else:
             print(f"Submission accepted from {student_name}.")
             pass
-    from base_task import AcademicTask # type: ignore
-
 class Quiz(AcademicTask):
 
     def __init__(self, title, max_points, questions):
         super().__init__(title, max_points)
         self.__total_questions = questions
+        self.correct_answers = 0
 
     def submit_work(self):
         pass
 
-    def grade_work(self, correct_answers):
+    def grade_work(self):
         self.is_graded = True
-        return (correct_answers / self.__total_questions) * self.max_points
+        return (self.correct_answers / self.__total_questions) * self.max_points
 
     def get_details(self):
-        return f"Quiz: {self.title}, Total Questions: {self.__total_questions}"
-
-from base_task import AcademicTask
+        print(f"[QUIZ] {self.title}")
+        print(f"Max Points: {self.max_points}")
+        print(f"Total Questions: {self.__total_questions}")
 
 class Essay(AcademicTask):
     def __init__(self, title, max_points , minimum_words):
@@ -79,8 +78,7 @@ class Essay(AcademicTask):
         self.__minimum_words = minimum_words
         self.submitted_word_count = 0
 
-    def submit_work(self, word_count):
-            self.submitted_word_count = word_count
+    def submit_work(self):
             print(f"Essay submitted: {self.title}")
 
     def grade_work(self):
@@ -119,4 +117,5 @@ quiz2 = Quiz("Hieroglyphics", 25, 10)
 essay1 = Essay("The Hunger of The Games", 30, 1000)
 essay2 = Essay("Cat and Mice", 37, 500)
 
-batch = BatchGrader([quiz1, quiz2, essay1, essay2])
+batch = BatchGrader()
+batch.process_grades([quiz1, quiz2, essay1, essay2], student)
