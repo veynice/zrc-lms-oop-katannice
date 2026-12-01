@@ -98,7 +98,7 @@ class Essay(AcademicTask):
      print(f"Minimum Words Required: {self.__minimum_words}")
 
 class BatchGrader:
-  def process_grades(self,assignment_list, student_profile):
+  def process_grades(self, assignment_list, student_profile):
     print(f"--- Running Auto-Grader for {student_profile.student_name} ---")
 
     for assignment in assignment_list:
@@ -107,3 +107,16 @@ class BatchGrader:
        student_profile.add_points(score)
 
     print(f"\nFinal Grade Processed! Total Score: {student_profile.get_current_score()}")
+
+student = StudentProfile("Venice", "2026-02-14")
+portal = CoursePortal("CS101")
+
+portal.accept_submission(student.student_name)
+
+quiz1 = Quiz("Python", 20, 10)
+quiz2 = Quiz("Hieroglyphics", 25, 10)
+
+essay1 = Essay("The Hunger of The Games", 30, 1000)
+essay2 = Essay("Cat and Mice", 37, 500)
+
+batch = BatchGrader([quiz1, quiz2, essay1, essay2])
