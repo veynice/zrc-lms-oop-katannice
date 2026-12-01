@@ -53,3 +53,57 @@ class CoursePortal:
         else:
             print(f"Submission accepted from {student_name}.")
             pass
+    from base_task import AcademicTask # type: ignore
+
+class Quiz(AcademicTask):
+
+    def __init__(self, title, max_points, questions):
+        super().__init__(title, max_points)
+        self.__total_questions = questions
+
+    def submit_work(self):
+        pass
+
+    def grade_work(self, correct_answers):
+        self.is_graded = True
+        return (correct_answers / self.__total_questions) * self.max_points
+
+    def get_details(self):
+        return f"Quiz: {self.title}, Total Questions: {self.__total_questions}"
+
+from base_task import AcademicTask
+
+class Essay(AcademicTask):
+    def __init__(self, title, max_points , minimum_words):
+        super().__init__(title, max_points)
+        self.__minimum_words = minimum_words
+        self.submitted_word_count = 0
+
+    def submit_work(self, word_count):
+            self.submitted_word_count = word_count
+            print(f"Essay submitted: {self.title}")
+
+    def grade_work(self):
+            self.is_graded = True
+
+            if self.submitted_word_count >= self.__minimum_words:
+                return self.max_points
+            else:
+                return self.max_points - (self.max_points * 0.20)
+
+    def get_details(self):
+     print(f"[ESSAY] {self.title}")
+     print(f"Max Points: {self.max_points}")
+     print(f"Submitted Words: {self.submitted_word_count}")
+     print(f"Minimum Words Required: {self.__minimum_words}")
+
+class BatchGrader:
+  def process_grades(self,assignment_list, student_profile):
+    print(f"--- Running Auto-Grader for {student_profile.student_name} ---")
+
+    for assignment in assignment_list:
+       assignment.get_details()
+       score = assignment.grade_work()
+       student_profile.add_points(score)
+
+    print(f"\nFinal Grade Processed! Total Score: {student_profile.get_current_score()}")
