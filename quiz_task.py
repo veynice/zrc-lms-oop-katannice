@@ -5,13 +5,17 @@ class Quiz(AcademicTask):
     def __init__(self, title, max_points, questions):
         super().__init__(title, max_points)
         self.__total_questions = questions
+        self.correct_answers = 0
 
-    def submit_work(self):
-        pass
+    def submit_work(self, correct_answers):
+        self.correct_answers = correct_answers
+        print(f"Quiz '{self.title}' submitted with {self.correct_answers} correct answers out of {self.__total_questions} questions.")
 
-    def grade_work(self, correct_answers):
+    def grade_work(self):
         self.is_graded = True
-        return (correct_answers / self.__total_questions) * self.max_points
+        return (self.correct_answers / self.__total_questions) * self.max_points
 
     def get_details(self):
-        return f"Quiz: {self.title}, Total Questions: {self.__total_questions}"quiz
+        print(f"[QUIZ] {self.title}")
+        print(f"Max Points: {self.max_points}")
+        print(f"Total Questions: {self.__total_questions}")
